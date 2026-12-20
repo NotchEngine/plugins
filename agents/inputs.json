@@ -1,0 +1,242 @@
+{
+  "controls": [
+    {
+      "type": "directory",
+      "label": "Data folder"
+    },
+    {
+      "type": "executable",
+      "label": "Executable"
+    }
+  ],
+  "plans": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "directory": "~/.claude",
+      "executable": "claude",
+      "processes": [
+        {
+          "name": "claude"
+        },
+        {
+          "name": "node",
+          "auxiliary": true
+        }
+      ],
+      "files": [
+        {
+          "id": "sessions",
+          "path": "sessions",
+          "format": "directory",
+          "activityOnly": true,
+          "pid": "pid",
+          "columns": [
+            {
+              "fields": {
+                "state": "status"
+              },
+              "title": "name",
+              "basename": "cwd"
+            }
+          ]
+        }
+      ],
+      "service": {
+        "label": "Claude Code (claude) · Check usage",
+        "arguments": [
+          "--setting-sources",
+          "",
+          "--strict-mcp-config",
+          "--tools",
+          "",
+          "--settings",
+          "{\"disableAllHooks\":true}",
+          "--print",
+          "--verbose",
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--no-session-persistence"
+        ],
+        "stdin": "{\"type\":\"control_request\",\"request_id\":\"notch-usage\",\"request\":{\"subtype\":\"get_usage\"}}\n",
+        "directoryVariable": "CLAUDE_CONFIG_DIR",
+        "interval": 180,
+        "lines": true,
+        "columns": [
+          {
+            "match": {
+              "type": [
+                "control_response"
+              ],
+              "response.request_id": [
+                "notch-usage"
+              ],
+              "response.subtype": [
+                "success"
+              ]
+            },
+            "fields": {
+              "short": "response.response.rate_limits.five_hour.utilization",
+              "shortReset": "response.response.rate_limits.five_hour.resets_at",
+              "long": "response.response.rate_limits.seven_day.utilization",
+              "longReset": "response.response.rate_limits.seven_day.resets_at"
+            }
+          }
+        ]
+      },
+      "description": "Read sessions and check usage with claude."
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "directory": "~/.codex",
+      "executable": "codex",
+      "processes": [
+        {
+          "name": "Codex"
+        },
+        {
+          "name": "codex",
+          "excludePath": "/app-server-daemon/"
+        }
+      ],
+      "files": [
+        {
+          "id": "logs",
+          "path": "sessions",
+          "format": "lines",
+          "days": 8,
+          "keySuffix": 36,
+          "columns": [
+            {
+              "activityOnly": true,
+              "match": {
+                "payload.type": [
+                  "task_started",
+                  "task_complete",
+                  "turn_aborted"
+                ]
+              },
+              "fields": {
+                "event": "payload.type"
+              }
+            },
+            {
+              "activityOnly": true,
+              "match": {
+                "type": [
+                  "turn_context"
+                ]
+              },
+              "fields": {},
+              "basename": "payload.cwd"
+            },
+            {
+              "fields": {
+                "primary_used_percent": "payload.rate_limits.primary.used_percent",
+                "primary_window_minutes": "payload.rate_limits.primary.window_minutes",
+                "primary_resets_at": "payload.rate_limits.primary.resets_at",
+                "secondary_used_percent": "payload.rate_limits.secondary.used_percent",
+                "secondary_window_minutes": "payload.rate_limits.secondary.window_minutes",
+                "secondary_resets_at": "payload.rate_limits.secondary.resets_at"
+              }
+            }
+          ]
+        },
+        {
+          "id": "names",
+          "path": "session_index.jsonl",
+          "format": "index",
+          "activityOnly": true,
+          "indexKey": "id",
+          "columns": [
+            {
+              "fields": {},
+              "title": "thread_name"
+            }
+          ]
+        }
+      ],
+      "description": "Read usage from session logs. The executable identifies running processes only."
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "directory": "~/.gemini/antigravity-cli",
+      "executable": "agy",
+      "processes": [
+        {
+          "name": "agy"
+        }
+      ],
+      "files": [
+        {
+          "id": "activity",
+          "path": "daemon",
+          "format": "loopback",
+          "pid": "pid",
+          "activityOnly": true,
+          "endpoint": {
+            "port": "httpPort",
+            "token": "csrfToken",
+            "header": "x-codeium-csrf-token",
+            "headers": {
+              "Connect-Protocol-Version": "1"
+            },
+            "path": "/exa.language_server_pb.LanguageServerService/GetAllCascadeTrajectories"
+          },
+          "columns": [
+            {
+              "each": "trajectorySummaries",
+              "fields": {
+                "state": "status"
+              },
+              "title": "summary"
+            }
+          ]
+        },
+        {
+          "id": "model",
+          "path": "settings.json",
+          "format": "json",
+          "columns": [
+            {
+              "fields": {
+                "name": "model"
+              }
+            }
+          ]
+        }
+      ],
+      "service": {
+        "label": "Antigravity (agy) · Check usage",
+        "arguments": [
+          "usage",
+          "--json"
+        ],
+        "interval": 60,
+        "columns": [
+          {
+            "match": {
+              "status": [
+                "SUCCESS"
+              ]
+            },
+            "each": "command.data.groups",
+            "items": "buckets",
+            "fields": {
+              "group": "name",
+              "description": "description",
+              "period": "buckets.window",
+              "remaining": "buckets.remaining_fraction",
+              "reset": "buckets.reset_time"
+            }
+          }
+        ]
+      },
+      "description": "Read daemon and model settings and check usage with agy."
+    }
+  ]
+}

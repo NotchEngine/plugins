@@ -1,0 +1,14 @@
+{
+  "repository": "NotchEngine/plugins",
+  "sequence": 4,
+  "expires": 1829260800,
+  "revoked": [],
+  "packages": [
+    {
+      "file": "agents.notchplugin",
+      "digest": "bb9472ba8ac91884864d1723d2c3ead41f45756fc19674619f85a92578ede5a9",
+      "description": "Choose the harnesses you want to monitor. Add or remove tools, set custom paths and view activity and usage.",
+      "source": "agents"
+    }
+  ]
+}

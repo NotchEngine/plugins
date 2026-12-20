@@ -1,0 +1,32 @@
+{
+  "id": "com.boar.notch.agents",
+  "name": "Agents",
+  "version": 1,
+  "api": 1,
+  "symbol": "chevron.left.forwardslash.chevron.right",
+  "repository": "NotchEngine/plugins",
+  "ownerID": 371162063,
+  "repositoryID": 1504394235,
+  "permissions": {},
+  "settings": [
+    {
+      "id": "display",
+      "title": "Display",
+      "controls": [
+        {
+          "type": "toggle",
+          "bind": "show-reset-times",
+          "label": "Show usage reset times",
+          "defaultValue": true
+        }
+      ]
+    }
+  ],
+  "sourceList": {
+    "bind": "harnesses",
+    "title": "Harnesses",
+    "addLabel": "Add Harness",
+    "emptyLabel": "Add a harness to show its activity and usage.",
+    "maxItems": 3
+  }
+}

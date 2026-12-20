@@ -1,0 +1,28 @@
+{
+  "zh-Hans": {
+    "Agents": "智能体",
+    "Working": "工作中",
+    "Idle": "空闲",
+    "Not Running": "未运行",
+    "No Usage Data": "暂无用量数据",
+    "Weekly": "每周",
+    "No available agents": "暂无可用智能体",
+    "{count}-day": "{count} 天",
+    "{count}-hour": "{count} 小时",
+    "Working · {count}": "工作中 · {count} 个任务",
+    "Read sessions and check usage with claude.": "读取会话，通过 claude 查询用量。",
+    "Read usage from session logs. The executable identifies running processes only.": "从会话日志读取用量，可执行文件仅用于识别运行中的进程。",
+    "Read daemon and model settings and check usage with agy.": "读取后台服务和模型设置，通过 agy 查询用量。",
+    "Data folder": "数据目录",
+    "Executable": "可执行文件",
+    "Display": "显示",
+    "Show usage reset times": "显示用量重置时间",
+    "Claude Code (claude) · Check usage": "Claude Code（claude）· 查询用量",
+    "Antigravity (agy) · Check usage": "Antigravity（agy）· 查询用量",
+    "Harnesses": "Harness",
+    "Add Harness": "添加 Harness",
+    "Add a harness to show its activity and usage.": "添加 Harness，查看它的活动和用量。",
+    "Add a harness in plugin settings": "请在插件设置中添加 Harness",
+    "Choose the harnesses you want to monitor. Add or remove tools, set custom paths and view activity and usage.": "按需添加或移除 Harness，自定义路径，查看活动和用量。"
+  }
+}

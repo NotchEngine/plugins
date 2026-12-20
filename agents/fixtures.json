@@ -1,0 +1,469 @@
+[
+  {
+    "input": {
+      "sources": []
+    },
+    "rows": 0
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "windows": []
+        }
+      ]
+    },
+    "rows": 1
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.8,
+              "resetsAt": 1810000000
+            },
+            {
+              "hours": 168,
+              "used": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    "rows": 1
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "activity": {
+            "running": true,
+            "count": 0
+          }
+        }
+      ]
+    },
+    "rows": 1
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "activity": {
+            "running": true,
+            "count": 1
+          }
+        }
+      ]
+    },
+    "rows": 1
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "activity": {
+            "running": true,
+            "count": 2
+          }
+        }
+      ]
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "codex",
+          "title": "Codex",
+          "indicator": "active",
+          "detail": "Working · 2"
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "activity": {
+            "running": true,
+            "count": 1
+          },
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.8,
+              "resetsAt": 1810000000
+            },
+            {
+              "hours": 168,
+              "used": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "codex",
+          "title": "Codex",
+          "indicator": "active",
+          "detail": "Working",
+          "titleSlot": "codex",
+          "meters": [
+            {
+              "label": "5-hour",
+              "tone": "warning",
+              "used": 0.8,
+              "resetsAt": 1810000000
+            },
+            {
+              "label": "Weekly",
+              "tone": "critical",
+              "used": 0.95
+            }
+          ]
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "codex",
+          "title": "Codex",
+          "meters": [
+            {
+              "label": "5-hour",
+              "used": 0.75,
+              "tone": "warning"
+            }
+          ]
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "activity": {
+            "running": true,
+            "count": 1
+          },
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.5
+            }
+          ]
+        },
+        {
+          "id": "codex",
+          "name": "Codex",
+          "activity": {
+            "running": true,
+            "count": 1
+          },
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.5
+            }
+          ]
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity",
+          "activity": {
+            "running": true,
+            "count": 1
+          },
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    "rows": 3,
+    "expected": {
+      "rows": [
+        {
+          "id": "claude-code",
+          "title": "Claude Code",
+          "indicator": "active",
+          "detail": "Working",
+          "titleSlot": "claude-code",
+          "meters": [
+            {
+              "label": "5-hour",
+              "tone": "normal",
+              "used": 0.5
+            }
+          ]
+        },
+        {
+          "id": "codex",
+          "title": "Codex",
+          "indicator": "active",
+          "detail": "Working",
+          "titleSlot": "codex",
+          "meters": [
+            {
+              "label": "5-hour",
+              "tone": "normal",
+              "used": 0.5
+            }
+          ]
+        },
+        {
+          "id": "antigravity",
+          "title": "Antigravity",
+          "indicator": "active",
+          "detail": "Working",
+          "titleSlot": "antigravity",
+          "meters": [
+            {
+              "label": "5-hour",
+              "tone": "normal",
+              "used": 0.5
+            }
+          ]
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.3,
+              "resetsAt": 1810000000
+            }
+          ]
+        }
+      ]
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "codex",
+          "title": "Codex",
+          "meters": [
+            {
+              "label": "5-hour",
+              "used": 0.3,
+              "tone": "normal",
+              "resetsAt": 1810000000
+            }
+          ]
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "windows": [
+            {
+              "hours": 5,
+              "used": 0.3,
+              "resetsAt": 1810000000
+            }
+          ]
+        }
+      ],
+      "settings": {
+        "show-reset-times": false
+      }
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "codex",
+          "title": "Codex",
+          "meters": [
+            {
+              "label": "5-hour",
+              "used": 0.3,
+              "tone": "normal"
+            }
+          ]
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "pending": true
+        }
+      ]
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "claude-code",
+          "title": "Claude Code",
+          "loadingMeters": true
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "claude-code",
+          "name": "Claude Code"
+        },
+        {
+          "id": "codex",
+          "name": "Codex"
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity"
+        }
+      ],
+      "settings": {
+        "harnesses": []
+      }
+    },
+    "rows": 0,
+    "expected": {
+      "rows": [],
+      "empty": "Add a harness in plugin settings"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "claude-code",
+          "name": "Claude Code"
+        },
+        {
+          "id": "codex",
+          "name": "Codex"
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity"
+        }
+      ],
+      "settings": {
+        "harnesses": [
+          "antigravity",
+          "claude-code"
+        ]
+      }
+    },
+    "rows": 2,
+    "expected": {
+      "rows": [
+        {
+          "id": "antigravity",
+          "title": "Antigravity"
+        },
+        {
+          "id": "claude-code",
+          "title": "Claude Code"
+        }
+      ],
+      "empty": "No available agents"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "claude-code",
+          "name": "Claude Code"
+        },
+        {
+          "id": "codex",
+          "name": "Codex"
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity"
+        }
+      ],
+      "settings": {
+        "harnesses": [
+          "codex"
+        ]
+      }
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "codex",
+          "title": "Codex"
+        }
+      ],
+      "empty": "No available agents"
+    }
+  }
+]

@@ -1,0 +1,265 @@
+[
+  {
+    "input": {
+      "id": "claude-code",
+      "files": {
+        "sessions": [
+          {
+            "state": "busy",
+            "title": "0"
+          },
+          {
+            "state": "idle"
+          }
+        ]
+      },
+      "running": false,
+      "pending": true
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1
+        },
+        "pending": true
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "files": {},
+      "running": true,
+      "service": [
+        {
+          "short": "42",
+          "long": "123",
+          "longReset": "2000-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0
+        },
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.42
+          },
+          {
+            "hours": 168,
+            "used": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "files": {
+        "logs": [
+          {
+            "event": "task_started",
+            "modified": "4102444700",
+            "title": "1"
+          },
+          {
+            "event": "task_started",
+            "modified": "1",
+            "primary_used_percent": "75",
+            "primary_window_minutes": "300",
+            "primary_resets_at": "4102444700"
+          }
+        ]
+      },
+      "running": true
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1
+        },
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.75,
+            "resetsAt": 4102444700
+          }
+        ]
+      },
+      "title": "1"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "files": {
+        "logs": [
+          {
+            "event": "task_complete",
+            "modified": "4102444700"
+          }
+        ]
+      },
+      "running": true
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0
+        },
+        "windows": []
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "files": {
+        "logs": [
+          {
+            "secondary_used_percent": "43",
+            "secondary_window_minutes": "10080"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 168,
+            "used": 0.43
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "files": {
+        "activity": [
+          {
+            "state": "CASCADE_RUN_STATUS_BUSY",
+            "title": "0"
+          },
+          {
+            "state": "CASCADE_RUN_STATUS_RUNNING",
+            "title": "1"
+          }
+        ]
+      },
+      "running": true
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 2
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "files": {
+        "model": [
+          {
+            "name": "Sample (High)"
+          }
+        ]
+      },
+      "service": [
+        {
+          "group": "Gemini",
+          "period": "5h"
+        },
+        {
+          "group": "Other",
+          "description": "Models: Sample, Other",
+          "period": "weekly",
+          "remaining": "0.25"
+        },
+        {
+          "group": "Other",
+          "period": "5h",
+          "remaining": "0.5"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.5
+          },
+          {
+            "hours": 168,
+            "used": 0.75
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "files": {},
+      "service": [
+        {
+          "group": "GPT",
+          "period": "5h",
+          "remaining": "0.75"
+        },
+        {
+          "group": "Gemini",
+          "period": "7d"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 168,
+            "used": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "files": {},
+      "service": [
+        {
+          "short": "60",
+          "shortReset": "2099-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.6,
+            "resetsAt": 4070908800
+          }
+        ]
+      }
+    }
+  }
+]
