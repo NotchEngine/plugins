@@ -17,7 +17,12 @@ function usage(rows: readonly InputRecord[], model?: string) {
 }
 
 export function render(input: InputSample) {
-  const active = input.files.activity?.filter(row => row.state === "CASCADE_RUN_STATUS_RUNNING" ||
-    row.state === "CASCADE_RUN_STATUS_BUSY") ?? []
-  return readings(input, active, input.service && usage(input.service, input.files.model?.[0]?.name))
+  const active: InputRecord[] = []
+  const waiting: InputRecord[] = []
+  for (const row of input.files.activity ?? []) {
+    if (row.state === "CASCADE_RUN_STATUS_CANCELING") continue
+    if (Number(row.waitingSteps) > 0) waiting.push(row)
+    else if (row.state === "CASCADE_RUN_STATUS_RUNNING" || row.state === "CASCADE_RUN_STATUS_BUSY") active.push(row)
+  }
+  return readings(input, active, waiting, input.service && usage(input.service, input.files.model?.[0]?.name))
 }

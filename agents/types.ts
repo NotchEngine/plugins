@@ -5,7 +5,7 @@ export interface Window {
 }
 
 export interface Readings {
-  activity?: {running: boolean, count: number}
+  activity?: {running: boolean, count: number, waiting?: number}
   windows?: Window[]
   pending?: boolean
 }

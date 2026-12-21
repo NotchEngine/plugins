@@ -465,5 +465,33 @@
       ],
       "empty": "No available agents"
     }
+  },
+  {
+    "input": {"sources":[{"id":"claude-code","name":"Claude Code","activity":{"running":true,"count":2,"waiting":1},"pending":true}],
+              "settings":{"harnesses":["claude-code"]}},
+    "rows": 1,
+    "expected": {"rows":[{"id":"claude-code","title":"Claude Code","indicator":"waiting","detail":"Waiting for User",
+                         "titleSlot":"claude-code","loadingMeters":true}],"empty":"No available agents"}
+  },
+  {
+    "input": {"sources":[{"id":"codex","name":"Codex","activity":{"running":true,"count":1,"waiting":2},
+                          "windows":[{"hours":5,"used":0.5,"resetsAt":4102444700}]}],
+              "settings":{"harnesses":["codex"],"show-reset-times":false}},
+    "rows": 1,
+    "expected": {"rows":[{"id":"codex","title":"Codex","indicator":"waiting","detail":"Waiting for User · 2",
+                         "meters":[{"label":"5-hour","used":0.5,"tone":"normal"}]}],"empty":"No available agents"}
+  },
+  {
+    "input": {"sources":[{"id":"codex","name":"Codex","activity":{"running":true,"count":1}},
+                         {"id":"antigravity","name":"Antigravity","activity":{"running":true,"count":0,"waiting":1}}],
+              "settings":{"harnesses":["antigravity","codex"]}},
+    "rows": 2,
+    "expected": {"rows":[{"id":"antigravity","title":"Antigravity","indicator":"waiting","detail":"Waiting for User","titleSlot":"antigravity"},
+                         {"id":"codex","title":"Codex","indicator":"active","detail":"Working","titleSlot":"codex"}],"empty":"No available agents"}
+  },
+  {
+    "input": {"sources":[{"id":"codex","name":"Codex","activity":{"running":true,"count":0,"waiting":1}}],"settings":{"harnesses":[]}},
+    "rows": 0,
+    "expected": {"rows":[],"empty":"Add a harness in plugin settings"}
   }
 ]

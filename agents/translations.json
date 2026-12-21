@@ -23,6 +23,8 @@
     "Add Harness": "添加 Harness",
     "Add a harness to show its activity and usage.": "添加 Harness，查看它的活动和用量。",
     "Add a harness in plugin settings": "请在插件设置中添加 Harness",
-    "Choose the harnesses you want to monitor. Add or remove tools, set custom paths and view activity and usage.": "按需添加或移除 Harness，自定义路径，查看活动和用量。"
+    "Choose the harnesses you want to monitor. Add or remove tools, set custom paths and view activity and usage.": "按需添加或移除 Harness，自定义路径，查看活动和用量。",
+    "Waiting for User": "等待用户",
+    "Waiting for User · {count}": "等待用户 · {count} 个任务"
   }
 }

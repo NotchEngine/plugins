@@ -261,5 +261,59 @@
         ]
       }
     }
+  },
+  {
+    "input": {"id":"claude-code","running":true,"pending":true,"files":{"sessions":[
+      {"state":"busy","title":"0"},{"state":"waiting","title":"1"},{"state":"idle"}
+    ]}},
+    "expected": {"values":{"activity":{"running":true,"count":1,"waiting":1},"pending":true},"title":"1"}
+  },
+  {
+    "input": {"id":"claude-code","running":true,"files":{"sessions":[
+      {"state":"waiting","title":"0"},{"state":"waiting","title":"1"}
+    ]}},
+    "expected": {"values":{"activity":{"running":true,"count":0,"waiting":2}}}
+  },
+  {
+    "input": {"id":"claude-code","running":true,"files":{"sessions":[{"state":"idle"}]}},
+    "expected": {"values":{"activity":{"running":true,"count":0}}}
+  },
+  {
+    "input": {"id":"claude-code","files":{"sessions":[{"state":"waiting","title":"0"}]},"service":[{"short":"50"}]},
+    "expected": {"values":{"windows":[{"hours":5,"used":0.5}]}}
+  },
+  {
+    "input": {"id":"codex","running":true,"files":{"logs":[
+      {"event":"task_started","modified":"4102444700","title":"0","primary_used_percent":"25","primary_window_minutes":"300",
+       "history":[{"kind":"function_call","reference":"0"},{"kind":"function_call_output","reference":"1"}]}
+    ]}},
+    "expected": {"values":{"activity":{"running":true,"count":0,"waiting":1},"windows":[{"hours":5,"used":0.25}]},"title":"0"}
+  },
+  {
+    "input": {"id":"codex","running":true,"files":{"logs":[
+      {"event":"task_started","modified":"4102444700","title":"0",
+       "history":[{"kind":"function_call","reference":"0"},{"kind":"function_call_output","reference":"0"}]}
+    ]}},
+    "expected": {"values":{"activity":{"running":true,"count":1},"windows":[]},"title":"0"}
+  },
+  {
+    "input": {"id":"codex","running":true,"files":{"logs":[
+      {"event":"turn_aborted","modified":"4102444700","history":[{"kind":"function_call","reference":"0"}]},
+      {"event":"task_complete","modified":"4102444700","history":[{"kind":"function_call","reference":"1"}]},
+      {"event":"task_started","modified":"100","history":[{"kind":"function_call","reference":"2"}]}
+    ]}},
+    "expected": {"values":{"activity":{"running":true,"count":0},"windows":[]}}
+  },
+  {
+    "input": {"id":"antigravity","running":true,"files":{"activity":[
+      {"state":"CASCADE_RUN_STATUS_BUSY","waitingSteps":"2","title":"0"},
+      {"state":"CASCADE_RUN_STATUS_RUNNING","waitingSteps":"0","title":"1"},
+      {"state":"CASCADE_RUN_STATUS_CANCELING","waitingSteps":"1","title":"2"}
+    ]}},
+    "expected": {"values":{"activity":{"running":true,"count":1,"waiting":1}},"title":"0"}
+  },
+  {
+    "input": {"id":"antigravity","running":true,"files":{"activity":[{"state":"CASCADE_RUN_STATUS_IDLE","waitingSteps":"0"}]}},
+    "expected": {"values":{"activity":{"running":true,"count":0}}}
   }
 ]

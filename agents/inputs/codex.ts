@@ -14,8 +14,27 @@ function usage(logs: readonly InputRecord[]) {
   return []
 }
 
+// The signed selectors admit only user-facing requests and tool replies.
+// A parallel tool's reply must not clear an outstanding question.
+function needsUser(log: InputRecord): boolean {
+  const open = new Set<string>()
+  for (const item of log.history ?? []) {
+    if (!item.reference) continue
+    if (item.kind === "function_call") open.add(item.reference)
+    if (item.kind === "function_call_output") open.delete(item.reference)
+  }
+  return open.size > 0
+}
+
 export function render(input: InputSample) {
   const logs = input.files.logs
-  const active = logs?.filter(row => row.event === "task_started" && Date.now() / 1000 - Number(row.modified) < 600) ?? []
-  return readings(input, active, logs && usage(logs))
+  const active: InputRecord[] = []
+  const waiting: InputRecord[] = []
+  const now = Date.now() / 1000
+  for (const log of logs ?? []) {
+    if (log.event !== "task_started" || !(now - Number(log.modified) < 600)) continue
+    if (needsUser(log)) waiting.push(log)
+    else active.push(log)
+  }
+  return readings(input, active, waiting, logs && usage(logs))
 }

@@ -8,12 +8,20 @@ export function limit(hours: number, used: number, reset?: string): Window[] {
   return [{hours, used: Math.min(1, used), ...(resetsAt > 0 && resetsAt <= 4102444800 ? {resetsAt} : {})}]
 }
 
-export function readings(input: InputSample, active: readonly InputRecord[], windows?: Window[]): InputResult<Readings> {
+export function readings(input: InputSample, active: readonly InputRecord[], waiting: readonly InputRecord[],
+                         windows?: Window[]): InputResult<Readings> {
   const values: Readings = {}
   if (input.running !== undefined) {
-    values.activity = {running: input.running || active.length > 0, count: active.length}
+    values.activity = {
+      running: input.running || active.length > 0 || waiting.length > 0,
+      count: active.length,
+      ...(waiting.length ? { waiting: waiting.length } : {})
+    }
   }
   if (input.pending) values.pending = true
   if (windows) values.windows = windows.slice(0, 2)
-  return {values, title: active.length === 1 ? active[0]?.title : undefined}
+
+  // The native host resolves just one private title for each displayed source.
+  const visible = waiting.length ? waiting : active
+  return { values, title: values.activity && visible.length === 1 ? visible[0]?.title : undefined }
 }

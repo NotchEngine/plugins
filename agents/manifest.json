@@ -1,7 +1,7 @@
 {
   "id": "com.boar.notch.agents",
   "name": "Agents",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "symbol": "chevron.left.forwardslash.chevron.right",
   "repository": "NotchEngine/plugins",

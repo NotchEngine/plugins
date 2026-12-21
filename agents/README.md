@@ -1,6 +1,14 @@
 # Agents
 
-See active tasks and usage limits for Claude Code, Codex and Antigravity. A single active task shows its title. Multiple active tasks show a count.
+See active tasks, requests for input and usage limits for Claude Code, Codex and Antigravity.
+
+An orange dot and **Waiting for User** take priority when a task needs attention. One waiting task shows its private title when available. Multiple waiting tasks show their count. After a response, the row follows the remaining work.
+
+- Claude Code reports a waiting session through its status.
+- Codex pairs explicit input and permission requests with their results in the latest task. It considers the last 32 matching records and keeps the existing ten-minute log freshness limit. Prompts absent from the log cannot be detected.
+- Antigravity reports waiting steps for each trajectory. A trajectory counts once even if several steps need attention.
+
+Activity and the corresponding file permission are both required. The plugin receives opaque references for matching and an array length for waiting steps. Questions, answers and step contents stay outside the plugin.
 
 ## Settings
 
@@ -24,6 +32,6 @@ Review the selected permissions when installing. Open **Settings → Plugins →
 
 To support another harness, add a plan to `inputs.json`, export `render` from `inputs/<id>.ts` and cover it with fixtures. The SDK derives the menu, path controls and permission entries from the plan. Ship new privileged operations in the app’s reviewed signed bundle.
 
-Run `npm test` from the repository root to exercise the transform and page with synthetic data. Test fixtures contain no user content or login details.
+Run `npm test` from the plugins repository root to exercise the transform and page with synthetic data. Test fixtures contain no user content or login details.
 
 [All plugins](../README.md)

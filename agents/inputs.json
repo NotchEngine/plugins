@@ -121,6 +121,45 @@
               },
               "fields": {
                 "event": "payload.type"
+              },
+              "history": {
+                "limit": 32,
+                "reference": "payload.call_id",
+                "columns": [
+                  {
+                    "match": {
+                      "type": [
+                        "response_item"
+                      ],
+                      "payload.type": [
+                        "function_call"
+                      ],
+                      "payload.name": [
+                        "request_user_input",
+                        "request_permissions",
+                        "message_user__request_user_input",
+                        "permissions__request_permissions",
+                        "request_user_input_async"
+                      ]
+                    },
+                    "fields": {
+                      "kind": "payload.type"
+                    }
+                  },
+                  {
+                    "match": {
+                      "type": [
+                        "response_item"
+                      ],
+                      "payload.type": [
+                        "function_call_output"
+                      ]
+                    },
+                    "fields": {
+                      "kind": "payload.type"
+                    }
+                  }
+                ]
               }
             },
             {
@@ -193,7 +232,10 @@
               "fields": {
                 "state": "status"
               },
-              "title": "summary"
+              "title": "summary",
+              "counts": {
+                "waitingSteps": "waitingSteps"
+              }
             }
           ]
         },
