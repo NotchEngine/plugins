@@ -1,0 +1,10 @@
+*.pem
+*.key
+*.notchplugin
+!packages/*.notchplugin
+node_modules/
+.DS_Store
+/_site/
+# Legacy output of the SDK's offline signing command.
+/index.html
+/.nojekyll

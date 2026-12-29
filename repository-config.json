@@ -1,0 +1,22 @@
+{
+  "repository": "NotchEngine/plugins",
+  "name": "NotchEngine Plugins",
+  "description": "Official plugins for NotchEngine, maintained with the app.",
+  "translations": {
+    "zh-Hans": {
+      "NotchEngine Plugins": "NotchEngine 插件",
+      "Official plugins for NotchEngine, maintained with the app.": "NotchEngine 的官方插件，随应用一同维护。"
+    }
+  },
+  "sequence": 6,
+  "expires": 1829260800,
+  "revoked": [],
+  "packages": [
+    {
+      "file": "agents.notchplugin",
+      "digest": "2011a8a8811a884bd17af9c5e73b2309b472e18be6ce0056c71160baf4c19b67",
+      "description": "See active tasks, requests for input and usage limits for Claude Code, Codex and Antigravity.",
+      "source": "agents"
+    }
+  ]
+}

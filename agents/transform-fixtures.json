@@ -1,0 +1,940 @@
+[
+  {
+    "input": {
+      "id": "claude-code",
+      "files": {
+        "sessions": [
+          {
+            "state": "busy",
+            "title": "0"
+          },
+          {
+            "state": "idle"
+          }
+        ]
+      },
+      "running": false,
+      "pending": true
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1
+        },
+        "pending": true
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "files": {},
+      "running": true,
+      "service": [
+        {
+          "short": "42",
+          "long": "123",
+          "longReset": "2000-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0
+        },
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.42
+          },
+          {
+            "hours": 168,
+            "used": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "flags": "0",
+            "title": "1"
+          },
+          {
+            "state": "idle",
+            "title": "2"
+          },
+          {
+            "state": "notLoaded"
+          }
+        ]
+      },
+      "service": [
+        {
+          "primary_used_percent": "75",
+          "primary_window_seconds": "18000",
+          "primary_resets_at": "4102444700",
+          "secondary_used_percent": "43",
+          "secondary_window_seconds": "604800"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1
+        },
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.75,
+            "resetsAt": 4102444700
+          },
+          {
+            "hours": 168,
+            "used": 0.43
+          }
+        ]
+      },
+      "title": "1"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "files": {
+        "threads": [
+          {
+            "state": "idle",
+            "title": "0"
+          }
+        ]
+      },
+      "service": []
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0
+        },
+        "windows": []
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "files": {},
+      "service": [
+        {
+          "primary_used_percent": "3",
+          "primary_window_seconds": "604800",
+          "primary_resets_at": "4102444700",
+          "secondary_used_percent": "50",
+          "secondary_window_seconds": "18000"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.5
+          },
+          {
+            "hours": 168,
+            "used": 0.03,
+            "resetsAt": 4102444700
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "files": {
+        "activity": [
+          {
+            "state": "CASCADE_RUN_STATUS_BUSY",
+            "title": "0"
+          },
+          {
+            "state": "CASCADE_RUN_STATUS_RUNNING",
+            "title": "1"
+          }
+        ]
+      },
+      "running": true
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 2
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "files": {
+        "model": [
+          {
+            "name": "Sample (High)"
+          }
+        ]
+      },
+      "service": [
+        {
+          "group": "Gemini",
+          "period": "5h"
+        },
+        {
+          "group": "Other",
+          "description": "Models: Sample, Other",
+          "period": "weekly",
+          "remaining": "0.25"
+        },
+        {
+          "group": "Other",
+          "period": "5h",
+          "remaining": "0.5"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.5
+          },
+          {
+            "hours": 168,
+            "used": 0.75
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "files": {},
+      "service": [
+        {
+          "group": "GPT",
+          "period": "5h",
+          "remaining": "0.75"
+        },
+        {
+          "group": "Gemini",
+          "period": "7d"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 168,
+            "used": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "files": {},
+      "service": [
+        {
+          "short": "60",
+          "shortReset": "2099-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.6,
+            "resetsAt": 4070908800
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "running": true,
+      "pending": true,
+      "files": {
+        "sessions": [
+          {
+            "state": "busy",
+            "title": "0"
+          },
+          {
+            "state": "waiting",
+            "title": "1"
+          },
+          {
+            "state": "idle"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1,
+          "waiting": 1
+        },
+        "pending": true
+      },
+      "title": "1"
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "running": true,
+      "files": {
+        "sessions": [
+          {
+            "state": "waiting",
+            "title": "0"
+          },
+          {
+            "state": "waiting",
+            "title": "1"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0,
+          "waiting": 2
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "running": true,
+      "files": {
+        "sessions": [
+          {
+            "state": "idle"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "files": {
+        "sessions": [
+          {
+            "state": "waiting",
+            "title": "0"
+          }
+        ]
+      },
+      "service": [
+        {
+          "short": "50"
+        }
+      ]
+    },
+    "expected": {
+      "values": {
+        "windows": [
+          {
+            "hours": 5,
+            "used": 0.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "flags": "1",
+            "title": "0"
+          },
+          {
+            "state": "active",
+            "flags": "0",
+            "title": "1"
+          }
+        ]
+      },
+      "pending": true
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1,
+          "waiting": 1
+        },
+        "pending": true
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": false,
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "title": "0"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": false,
+      "files": {
+        "threads": []
+      },
+      "service": []
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": false,
+          "count": 0
+        },
+        "windows": []
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "running": true,
+      "files": {
+        "activity": [
+          {
+            "state": "CASCADE_RUN_STATUS_BUSY",
+            "waitingSteps": "2",
+            "title": "0"
+          },
+          {
+            "state": "CASCADE_RUN_STATUS_RUNNING",
+            "waitingSteps": "0",
+            "title": "1"
+          },
+          {
+            "state": "CASCADE_RUN_STATUS_CANCELING",
+            "waitingSteps": "1",
+            "title": "2"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1,
+          "waiting": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "running": true,
+      "files": {
+        "activity": [
+          {
+            "state": "CASCADE_RUN_STATUS_IDLE",
+            "waitingSteps": "0"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "tasks": [
+        {
+          "title": "0"
+        }
+      ],
+      "files": {
+        "threads": [
+          {
+            "state": "notLoaded"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1,
+          "runs": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "tasks": [
+        {
+          "title": "0"
+        },
+        {
+          "title": "1"
+        }
+      ],
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "flags": "0",
+            "title": "2"
+          },
+          {
+            "state": "active",
+            "flags": "1",
+            "title": "3"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 3,
+          "waiting": 1,
+          "runs": 2
+        }
+      },
+      "title": "3"
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "running": true,
+      "tasks": [
+        {
+          "title": "0"
+        }
+      ],
+      "files": {}
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1,
+          "runs": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "antigravity",
+      "running": true,
+      "tasks": [
+        {
+          "title": "0"
+        }
+      ],
+      "files": {
+        "activity": [
+          {
+            "state": "CASCADE_RUN_STATUS_RUNNING",
+            "title": "1"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1
+        }
+      },
+      "title": "1"
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "running": true,
+      "files": {
+        "sessions": [
+          {
+            "state": "busy",
+            "title": "0",
+            "front": "1"
+          },
+          {
+            "state": "waiting",
+            "title": "1"
+          },
+          {
+            "state": "idle",
+            "title": "2"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1,
+          "waiting": 1,
+          "front": 1
+        }
+      },
+      "title": "1"
+    }
+  },
+  {
+    "input": {
+      "id": "claude-code",
+      "running": true,
+      "files": {
+        "sessions": [
+          {
+            "state": "waiting",
+            "title": "0",
+            "front": "1"
+          },
+          {
+            "state": "idle",
+            "title": "1",
+            "front": "1"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0,
+          "waiting": 1,
+          "front": 1,
+          "frontWaiting": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "tasks": [
+        {
+          "title": "0",
+          "front": "1"
+        },
+        {
+          "title": "1"
+        }
+      ],
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "flags": "1",
+            "title": "2",
+            "front": "1"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 2,
+          "waiting": 1,
+          "runs": 2,
+          "front": 2,
+          "frontWaiting": 1
+        }
+      },
+      "title": "2"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "flags": "0",
+            "title": "0",
+            "turn": "inProgress",
+            "asked": "1",
+            "askedAt": "1000",
+            "history": [
+              {
+                "type": "sleep",
+                "at": "9000"
+              },
+              {
+                "type": "reasoning",
+                "at": "8000"
+              },
+              {
+                "type": "sleep",
+                "at": "2000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0,
+          "waiting": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "files": {
+        "threads": [
+          {
+            "state": "idle",
+            "flags": "0",
+            "title": "0",
+            "turn": "completed",
+            "asked": "2",
+            "askedAt": "1000",
+            "history": [
+              {
+                "type": "agentMessage",
+                "at": "1000"
+              },
+              {
+                "type": "agentMessage",
+                "at": "900"
+              },
+              {
+                "type": "userMessage",
+                "at": "100"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 0,
+          "waiting": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "flags": "0",
+            "title": "0",
+            "turn": "inProgress",
+            "asked": "1",
+            "askedAt": "1000",
+            "history": [
+              {
+                "type": "reasoning",
+                "at": "5000"
+              },
+              {
+                "type": "userMessage",
+                "at": "4000"
+              },
+              {
+                "type": "sleep",
+                "at": "2000"
+              },
+              {
+                "type": "agentMessage",
+                "at": "1000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 1
+        }
+      },
+      "title": "0"
+    }
+  },
+  {
+    "input": {
+      "id": "codex",
+      "running": true,
+      "files": {
+        "threads": [
+          {
+            "state": "active",
+            "flags": "0",
+            "title": "0",
+            "turn": "inProgress",
+            "asked": "1",
+            "askedAt": "1000",
+            "history": [
+              {
+                "type": "commandExecution",
+                "at": "3000"
+              },
+              {
+                "type": "sleep",
+                "at": "2000"
+              }
+            ]
+          },
+          {
+            "state": "idle",
+            "flags": "0",
+            "title": "1",
+            "turn": "interrupted",
+            "asked": "1",
+            "askedAt": "1000",
+            "history": [
+              {
+                "type": "reasoning",
+                "at": "2000"
+              }
+            ]
+          },
+          {
+            "state": "active",
+            "flags": "0",
+            "title": "2",
+            "turn": "inProgress",
+            "asked": "1",
+            "askedAt": "1000"
+          },
+          {
+            "state": "idle",
+            "flags": "0",
+            "title": "3",
+            "turn": "completed"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "values": {
+        "activity": {
+          "running": true,
+          "count": 2
+        }
+      }
+    }
+  }
+]

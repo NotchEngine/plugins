@@ -1,0 +1,339 @@
+{
+  "controls": [
+    {
+      "type": "directory",
+      "label": "Data folder"
+    },
+    {
+      "type": "executable",
+      "label": "Executable"
+    }
+  ],
+  "plans": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "directory": "~/.claude",
+      "executable": "claude",
+      "processes": [
+        {
+          "name": "claude"
+        },
+        {
+          "name": "node",
+          "auxiliary": true
+        }
+      ],
+      "files": [
+        {
+          "id": "sessions",
+          "path": "sessions",
+          "format": "directory",
+          "activityOnly": true,
+          "pid": "pid",
+          "columns": [
+            {
+              "fields": {
+                "state": "status"
+              },
+              "title": "name",
+              "basename": "cwd"
+            }
+          ]
+        }
+      ],
+      "account": {
+        "credential": {
+          "keychain": "Claude Code-credentials",
+          "values": {
+            "token": "claudeAiOauth.accessToken"
+          }
+        },
+        "url": "https://api.anthropic.com/api/oauth/usage",
+        "headers": {
+          "Authorization": "Bearer {token}",
+          "anthropic-beta": "oauth-2025-04-20"
+        },
+        "interval": 300,
+        "columns": [
+          {
+            "fields": {
+              "short": "five_hour.utilization",
+              "shortReset": "five_hour.resets_at",
+              "long": "seven_day.utilization",
+              "longReset": "seven_day.resets_at"
+            }
+          }
+        ]
+      },
+      "service": {
+        "label": "Claude Code (claude) · Check usage",
+        "arguments": [
+          "--setting-sources",
+          "",
+          "--strict-mcp-config",
+          "--tools",
+          "",
+          "--settings",
+          "{\"disableAllHooks\":true}",
+          "--print",
+          "--verbose",
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--no-session-persistence"
+        ],
+        "stdin": "{\"type\":\"control_request\",\"request_id\":\"notch-usage\",\"request\":{\"subtype\":\"get_usage\"}}\n",
+        "directoryVariable": "CLAUDE_CONFIG_DIR",
+        "environment": {
+          "DISABLE_AUTOUPDATER": "1",
+          "DISABLE_TELEMETRY": "1",
+          "DISABLE_ERROR_REPORTING": "1"
+        },
+        "interval": 300,
+        "lines": true,
+        "columns": [
+          {
+            "match": {
+              "type": [
+                "control_response"
+              ],
+              "response.request_id": [
+                "notch-usage"
+              ],
+              "response.subtype": [
+                "success"
+              ]
+            },
+            "fields": {
+              "short": "response.response.rate_limits.five_hour.utilization",
+              "shortReset": "response.response.rate_limits.five_hour.resets_at",
+              "long": "response.response.rate_limits.seven_day.utilization",
+              "longReset": "response.response.rate_limits.seven_day.resets_at"
+            }
+          }
+        ]
+      },
+      "description": "Read sessions and check usage with your Claude sign-in, or else with claude."
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "directory": "~/.codex",
+      "executable": "codex",
+      "processes": [
+        {
+          "name": "Codex"
+        },
+        {
+          "name": "codex",
+          "excludePath": "/app-server-daemon/"
+        }
+      ],
+      "taskArguments": [
+        "exec",
+        "e",
+        "review"
+      ],
+      "files": [
+        {
+          "id": "threads",
+          "path": "app-server-control/app-server-control.sock",
+          "format": "socket",
+          "activityOnly": true,
+          "open": [
+            "{\"id\":0,\"method\":\"initialize\",\"params\":{\"clientInfo\":{\"name\":\"codex_app_server_daemon\",\"title\":\"NotchEngine\",\"version\":\"1\"}}}",
+            "{\"method\":\"initialized\"}"
+          ],
+          "messages": [
+            "{\"id\":1,\"method\":\"thread/list\",\"params\":{\"limit\":25,\"sortKey\":\"updated_at\",\"sortDirection\":\"desc\",\"useStateDbOnly\":true,\"sourceKinds\":[\"cli\",\"vscode\",\"exec\",\"appServer\"]}}"
+          ],
+          "changes": {
+            "method": [
+              "thread/status/changed",
+              "thread/started",
+              "thread/closed",
+              "thread/archived",
+              "thread/unarchived",
+              "thread/deleted",
+              "thread/name/updated"
+            ]
+          },
+          "columns": [
+            {
+              "match": {
+                "id": [
+                  "1"
+                ]
+              },
+              "each": "result.data",
+              "key": "id",
+              "fields": {
+                "state": "status.type"
+              },
+              "counts": {
+                "flags": "status.activeFlags"
+              },
+              "title": "name",
+              "basename": "cwd"
+            }
+          ],
+          "details": [
+            {
+              "match": {
+                "state": [
+                  "active",
+                  "idle"
+                ]
+              },
+              "message": "{\"id\":\"{request}\",\"method\":\"thread/turns/list\",\"params\":{\"threadId\":\"{key}\",\"limit\":1,\"sortDirection\":\"desc\"}}",
+              "fields": {
+                "turn": "result.data.0.status",
+                "askedAt": "result.data.0.items.-1.startedAtMs"
+              },
+              "counts": {
+                "asked": "result.data.0.items.-1.questions"
+              }
+            },
+            {
+              "match": {
+                "asked": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8"
+                ]
+              },
+              "message": "{\"id\":\"{request}\",\"method\":\"thread/items/list\",\"params\":{\"threadId\":\"{key}\",\"limit\":8,\"sortDirection\":\"desc\"}}",
+              "each": "result.data",
+              "history": {
+                "type": "item.type",
+                "at": "item.startedAtMs"
+              }
+            }
+          ]
+        }
+      ],
+      "account": {
+        "credential": {
+          "file": "auth.json",
+          "values": {
+            "token": "tokens.access_token",
+            "account": "tokens.account_id"
+          }
+        },
+        "url": "https://chatgpt.com/backend-api/wham/usage",
+        "headers": {
+          "Authorization": "Bearer {token}",
+          "chatgpt-account-id": "{account}"
+        },
+        "interval": 180,
+        "columns": [
+          {
+            "fields": {
+              "primary_used_percent": "rate_limit.primary_window.used_percent",
+              "primary_window_seconds": "rate_limit.primary_window.limit_window_seconds",
+              "primary_resets_at": "rate_limit.primary_window.reset_at",
+              "secondary_used_percent": "rate_limit.secondary_window.used_percent",
+              "secondary_window_seconds": "rate_limit.secondary_window.limit_window_seconds",
+              "secondary_resets_at": "rate_limit.secondary_window.reset_at"
+            }
+          }
+        ]
+      },
+      "description": "Ask the running Codex for activity and check usage with your ChatGPT sign-in. The executable identifies running processes only."
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "directory": "~/.gemini/antigravity-cli",
+      "executable": "agy",
+      "processes": [
+        {
+          "name": "agy"
+        }
+      ],
+      "taskArguments": [
+        "-p",
+        "--print",
+        "--prompt",
+        "-print",
+        "-prompt"
+      ],
+      "files": [
+        {
+          "id": "activity",
+          "path": "daemon",
+          "format": "loopback",
+          "pid": "pid",
+          "activityOnly": true,
+          "endpoint": {
+            "port": "httpPort",
+            "token": "csrfToken",
+            "header": "x-codeium-csrf-token",
+            "headers": {
+              "Connect-Protocol-Version": "1"
+            },
+            "path": "/exa.language_server_pb.LanguageServerService/GetAllCascadeTrajectories"
+          },
+          "columns": [
+            {
+              "each": "trajectorySummaries",
+              "fields": {
+                "state": "status"
+              },
+              "title": "summary",
+              "counts": {
+                "waitingSteps": "waitingSteps"
+              }
+            }
+          ]
+        },
+        {
+          "id": "model",
+          "path": "settings.json",
+          "format": "json",
+          "columns": [
+            {
+              "fields": {
+                "name": "model"
+              }
+            }
+          ]
+        }
+      ],
+      "service": {
+        "label": "Antigravity (agy) · Check usage",
+        "arguments": [
+          "usage",
+          "--json"
+        ],
+        "interval": 300,
+        "columns": [
+          {
+            "match": {
+              "status": [
+                "SUCCESS"
+              ]
+            },
+            "each": "command.data.groups",
+            "items": "buckets",
+            "fields": {
+              "group": "name",
+              "description": "description",
+              "period": "buckets.window",
+              "remaining": "buckets.remaining_fraction",
+              "reset": "buckets.reset_time"
+            }
+          }
+        ]
+      },
+      "description": "Read daemon and model settings and check usage with agy."
+    }
+  ]
+}

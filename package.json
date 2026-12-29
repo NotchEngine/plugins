@@ -1,0 +1,18 @@
+{
+  "name": "notchengine-plugins",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "notch-plugin check agents --official",
+    "test": "notch-plugin test agents --official",
+    "dev": "notch-plugin dev agents --official",
+    "build:pages": "node tools/build-pages.mjs",
+    "test:pages": "node --test tools/build-pages.test.mjs"
+  },
+  "devDependencies": {
+    "@notchengine/plugin-sdk": "https://raw.githubusercontent.com/NotchEngine/plugin-sdk/v1.0.0/packages/notchengine-plugin-sdk-1.0.0.tgz"
+  }
+}
